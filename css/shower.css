@@ -1,0 +1,400 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f1ea;
+    font-family: "Kosugi Maru", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+/* ========================
+    ボタン
+======================== */
+button{
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: 0.2s;
+}
+/* ホバー */
+button:hover {
+  transform: translateY(7px);
+}
+/* 押した時 */
+button:active {
+  transform: scale(0.95);
+}
+/* =========================
+   戻るボタン
+========================= */
+
+#back-btn {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    width: 120px;
+    height: 120px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    z-index: 100;
+    pointer-events: auto;
+}
+#back-btn img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+#back-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ======================
+   設定ボタン
+====================== */
+#setting-btn {
+    position: absolute;
+    top: 30px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    pointer-events: auto;
+}
+#setting-btn img{
+  width: 40px;
+  height: 40px;
+}
+#setting-panel {
+    display: none;
+    position: absolute;
+    background-color: #f2efeb;
+    border-radius: 30px;
+    width: 200px;
+    height: 400px;
+    right: 10px;
+    top: 90px;
+    z-index: 101;
+    padding: 15px;
+    text-align: left;
+}
+#setting-panel h2{
+  color: #6b4f3a;
+  text-align: center;
+  font-size: 25px;
+  margin: 5px;
+}
+#setting-panel p{
+  color: #6b4f3a;
+  font-size: 20px;
+  margin: 3px;
+}
+#volum, #se-volum {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    margin: 12px 0 20px;    
+    background: #d8d3c9c5;
+    border-radius: 999px;
+}
+/* つまみ */
+#volum::-webkit-slider-thumb,
+#se-volum::-webkit-slider-thumb{
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #f48ca5;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+
+/* =========================
+   ゲーム画面
+========================= */
+
+.shower-game {
+  width: 1200px;
+  height: 700px;
+  background-image: url("../img/shower_bg.jpg");
+  background-position: center;
+  background-size: cover;
+  object-fit: cover;
+  padding: 30px;
+  position: relative;
+}
+
+/* =========================
+   タイトル
+========================= */
+
+.shower-header {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #57557c;
+    z-index: 5;
+}
+
+.shower-header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.shower-header p {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+/* =========================
+   STEP表示
+========================= */
+
+.shower-status {
+    position: absolute;
+    top: 115px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 420px;
+    padding: 12px 20px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+
+    text-align: center;
+    color: #648c85;
+    z-index: 5;
+}
+
+.shower-status p {
+    margin: 5px;
+}
+
+#shower-step {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#shower-message {
+    font-size: 14px;
+}
+
+/* =========================
+   浴室・こころ
+========================= */
+
+.shower-area {
+    position: absolute;
+    top: 180px;
+    left: 0;
+    width: 100%;
+    height: 380px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#bathroom {
+    position: relative;
+    width: 500px;
+    height: 360px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#shower-dog {
+    cursor: auto;
+    touch-action: none;
+    width: 330px;
+    max-height: 330px;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    z-index: 2;
+}
+
+/* 泡 */
+
+#foam-area {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* 水のエフェクト */
+
+#water-effect {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* =========================
+   操作ボタン
+========================= */
+
+.shower-controls {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+
+    z-index: 5;
+}
+
+.shower-controls button {
+    width: 100px;
+    height: 100px;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.shower-controls button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.shower-controls button:hover:not(:disabled) {
+    transform: translateY(-5px);
+    background: #e5f7f2;
+}
+
+.shower-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   スマホ対応
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+
+    .shower-game {
+        width: 100%;
+        height: 100dvh;
+        min-height: 500px;
+        border-radius: 0;
+        padding: 15px;
+    }
+
+    .shower-header {
+        top: 65px;
+    }
+
+    .shower-header h1 {
+        font-size: 23px;
+    }
+
+    .shower-header p {
+        font-size: 13px;
+    }
+
+    .shower-status {
+        top: 130px;
+        width: 85%;
+        padding: 10px;
+    }
+
+    #shower-step {
+        font-size: 16px;
+    }
+
+    #shower-message {
+        font-size: 12px;
+    }
+
+    .shower-area {
+        top: 210px;
+        height: 40%;
+    }
+
+    #bathroom {
+        width: 100%;
+        height: 100%;
+    }
+
+    #shower-dog {
+        width: min(75vw, 300px);
+        max-height: 100%;
+    }
+
+    .shower-controls {
+        bottom: 35px;
+        width: 100%;
+        gap: 15px;
+    }
+
+    .shower-controls button {
+        width: 75px;
+        height: 75px;
+        padding: 9px;
+        border-radius: 18px;
+    }
+
+    #back-btn {
+        width: 80px;
+        height: 95px;
+        left: 8px;    
+    }
+
+    #setting-btn {
+        top:calc(15px + env(safe-area-inset-top));
+        right:15px;
+        width:50px;
+        height:50px;
+        z-index: 10;
+    }
+
+    #setting-panel {
+        top: 65px;
+        right: 15px;
+        width: 190px;
+    }
+}

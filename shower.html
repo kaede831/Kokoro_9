@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>こころとくらす|浴室</title>
+
+    <link rel="stylesheet" href="css/shower.css">
+    <link rel="icon" href="img/favicon.png">
+    <!-- 文字 -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <main class="shower-game">
+        <!--ホームへ-->
+            <button id="back-btn">
+                <img src="img/room_ic.png" alt="おうちへ">
+            </button>
+
+        <header class="shower-header">
+            <h1>🚿 こころのおふろ</h1>
+            <p>こころをきれいにしてあげよう！</p>
+        </header>
+
+        <section class="shower-status">
+            <p id="shower-step">STEP 1：シャンプー</p>
+            <p id="shower-message">こころの体をなぞって泡立てよう！</p>
+        </section>
+
+        <section class="shower-area">
+
+            <div id="bathroom">
+                <img
+                    id="shower-dog"
+                    src="img/dog.png"
+                    alt="こころ"
+                    draggable="false"
+                >
+
+                <div id="foam-area"></div>
+                <div id="water-effect"></div>
+            </div>
+
+        </section>
+
+        <section class="shower-controls">
+
+            <button id="shampoo-btn">
+                <img src="img/shampoo_ic.png" alt="シャンプー">
+            </button>
+            <button id="rinse-btn" disabled>
+                <img src="img/showerhead_ic.png" alt="シャワー">
+            </button>
+            <button id="towel-btn" disabled>
+                <img src="img/Towel_ic.png" alt="タオル">
+            </button>
+
+        </section>
+
+        <!-- 設定 -->
+        <button id="setting-btn">
+            <img src="img/setting_icon.png" alt="設定">
+        </button>
+
+        <div id="setting-panel">
+            <h2>設定</h2>
+            <p>🔊BGM</p>
+            <input type="range" id="volum" min="0" max="100" value="20">
+            <p>🎵SE</p>
+            <input type="range" id="se-volum" min="0" max="100" value="10">
+        </div>
+</main>
+
+    <audio id="bgm" loop>
+        <source src="audio/BGM_2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="se">
+        <source src="audio/btn_se.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script src="js/status.js"></script>
+    <script src="js/shower.js"></script>
+
+</body>
+</html>
